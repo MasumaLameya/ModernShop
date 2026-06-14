@@ -1,0 +1,37 @@
+@model IEnumerable<ApplicationUser>
+@{
+    ViewData["Title"] = "Customers";
+    Layout = "_AdminLayout";
+}
+
+<section class="admin-panel">
+    <div class="section-heading compact-heading">
+        <span class="eyebrow">Accounts</span>
+        <h2>Registered users</h2>
+    </div>
+    <div class="table-shell flush">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Joined</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@user.FullName</td>
+                        <td>@user.Email</td>
+                        <td>@user.PhoneNumber</td>
+                        <td>@user.Address</td>
+                        <td>@user.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

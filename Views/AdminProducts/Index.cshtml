@@ -1,0 +1,58 @@
+@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "Products";
+    Layout = "_AdminLayout";
+}
+
+<section class="admin-panel">
+    <div class="section-heading spread compact-heading">
+        <div>
+            <span class="eyebrow">Catalog</span>
+            <h2>Manage products</h2>
+        </div>
+        <a class="primary-button compact" asp-action="Create">Add product</a>
+    </div>
+
+    <form method="get" class="admin-search">
+        <input name="search" value="@ViewBag.Search" placeholder="Search product name" />
+        <button class="ghost-button" type="submit">Search</button>
+    </form>
+
+    <div class="table-shell flush">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var product in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="table-product">
+                                <img src="@product.ImageUrl" alt="@product.Name" />
+                                <span>@product.Name</span>
+                            </div>
+                        </td>
+                        <td>@product.Category?.Name</td>
+                        <td>Tk @product.ActivePrice.ToString("N0")</td>
+                        <td>@product.StockQuantity</td>
+                        <td><span class="status">@(product.IsActive ? "Active" : "Hidden")</span></td>
+                        <td class="actions-cell">
+                            <a class="text-link" asp-action="Edit" asp-route-id="@product.Id">Edit</a>
+                            <form asp-action="Delete" asp-route-id="@product.Id" method="post" data-confirm="Delete this product?">
+                                <button class="link-button danger" type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

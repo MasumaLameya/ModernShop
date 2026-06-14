@@ -1,0 +1,64 @@
+@model ProductFormViewModel
+
+<form method="post" enctype="multipart/form-data" class="admin-form">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+
+    <div class="two-col">
+        <div>
+            <label>Name</label>
+            <input asp-for="Name" />
+            <span asp-validation-for="Name"></span>
+        </div>
+        <div>
+            <label>Category</label>
+            <select asp-for="CategoryId" asp-items="Model.Categories">
+                <option value="">Select category</option>
+            </select>
+            <span asp-validation-for="CategoryId"></span>
+        </div>
+    </div>
+
+    <label>Short description</label>
+    <input asp-for="ShortDescription" />
+    <span asp-validation-for="ShortDescription"></span>
+
+    <label>Description</label>
+    <textarea asp-for="Description" rows="5"></textarea>
+    <span asp-validation-for="Description"></span>
+
+    <div class="three-col">
+        <div>
+            <label>Price</label>
+            <input asp-for="Price" />
+            <span asp-validation-for="Price"></span>
+        </div>
+        <div>
+            <label>Discount price</label>
+            <input asp-for="DiscountPrice" />
+            <span asp-validation-for="DiscountPrice"></span>
+        </div>
+        <div>
+            <label>Stock</label>
+            <input asp-for="StockQuantity" />
+            <span asp-validation-for="StockQuantity"></span>
+        </div>
+    </div>
+
+    <label>Image URL</label>
+    <input asp-for="ImageUrl" placeholder="https://..." />
+    <span asp-validation-for="ImageUrl"></span>
+
+    <label>Or upload image</label>
+    <input asp-for="ImageFile" type="file" accept="image/*" />
+
+    <div class="two-col check-grid">
+        <label class="check-row"><input asp-for="IsFeatured" /> Featured product</label>
+        <label class="check-row"><input asp-for="IsActive" /> Visible in store</label>
+    </div>
+
+    <div class="form-actions">
+        <button class="primary-button" type="submit">Save product</button>
+        <a class="ghost-button" asp-action="Index">Cancel</a>
+    </div>
+</form>

@@ -1,0 +1,46 @@
+@model IEnumerable<Order>
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<section class="page-section">
+    <div class="section-heading">
+        <span class="eyebrow">Account</span>
+        <h1>My orders</h1>
+    </div>
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <h2>No orders yet</h2>
+            <a class="primary-button" asp-controller="Products" asp-action="Index">Start shopping</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-shell">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td>@order.OrderNumber</td>
+                            <td>@order.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</td>
+                            <td><span class="status">@order.Status</span></td>
+                            <td>Tk @order.TotalAmount.ToString("N0")</td>
+                            <td><a class="text-link" asp-action="Details" asp-route-id="@order.Id">Details</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - ModernShop</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" asp-controller="Home" asp-action="Index">ModernShop</a>
+        <nav class="main-nav">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <a asp-controller="Products" asp-action="Index">Shop</a>
+            @if (User.Identity?.IsAuthenticated ?? false)
+            {
+                <a asp-controller="Orders" asp-action="Index">My Orders</a>
+                <a asp-controller="Cart" asp-action="Index">Cart</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Admin" asp-action="Index">Admin</a>
+                }
+            }
+        </nav>
+        <div class="header-actions">
+            @if (User.Identity?.IsAuthenticated ?? false)
+            {
+                <span class="muted small">Hi, @User.Identity.Name</span>
+                <form asp-controller="Account" asp-action="Logout" method="post">
+                    <button class="link-button" type="submit">Logout</button>
+                </form>
+            }
+            else
+            {
+                <a class="ghost-button" asp-controller="Account" asp-action="Login">Login</a>
+                <a class="primary-button compact" asp-controller="Account" asp-action="Register">Register</a>
+            }
+        </div>
+    </header>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="toast success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="toast error">@TempData["Error"]</div>
+    }
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <strong>ModernShop</strong>
+            <span>Professional demo ecommerce built with ASP.NET Core and SQLite.</span>
+        </div>
+        <a asp-controller="Products" asp-action="Index">Browse products</a>
+    </footer>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

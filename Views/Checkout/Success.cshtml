@@ -1,0 +1,15 @@
+@model Order
+@{
+    ViewData["Title"] = "Order placed";
+}
+
+<section class="page-section narrow center">
+    <span class="eyebrow">Order placed</span>
+    <h1>Thank you. Your order is confirmed.</h1>
+    <p class="lead">Order number <strong>@Model.OrderNumber</strong> is now @Model.Status.</p>
+    <p class="muted">Total: Tk @Model.TotalAmount.ToString("N0")</p>
+    <div class="hero-actions center-actions">
+        <a class="primary-button" asp-controller="Orders" asp-action="Details" asp-route-id="@Model.Id">View order</a>
+        <a class="ghost-button" asp-controller="Products" asp-action="Index">Continue shopping</a>
+    </div>
+</section>

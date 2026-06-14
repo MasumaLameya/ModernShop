@@ -1,0 +1,47 @@
+@model IEnumerable<Category>
+@{
+    ViewData["Title"] = "Categories";
+    Layout = "_AdminLayout";
+}
+
+<section class="admin-panel">
+    <div class="section-heading spread compact-heading">
+        <div>
+            <span class="eyebrow">Catalog</span>
+            <h2>Manage categories</h2>
+        </div>
+        <a class="primary-button compact" asp-action="Create">Add category</a>
+    </div>
+    <div class="table-shell flush">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Products</th>
+                    <th>Order</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var category in Model)
+                {
+                    <tr>
+                        <td>@category.Name</td>
+                        <td>@category.Description</td>
+                        <td>@category.Products.Count</td>
+                        <td>@category.DisplayOrder</td>
+                        <td><span class="status">@(category.IsActive ? "Active" : "Hidden")</span></td>
+                        <td class="actions-cell">
+                            <a class="text-link" asp-action="Edit" asp-route-id="@category.Id">Edit</a>
+                            <form asp-action="Delete" asp-route-id="@category.Id" method="post" data-confirm="Delete this category?">
+                                <button class="link-button danger" type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

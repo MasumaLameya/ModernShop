@@ -1,0 +1,37 @@
+@model Order
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<section class="page-section">
+    <div class="section-heading spread">
+        <div>
+            <span class="eyebrow">Order @Model.OrderNumber</span>
+            <h1>Status: @Model.Status</h1>
+        </div>
+        <a class="text-link" asp-action="Index">Back to orders</a>
+    </div>
+
+    <div class="order-detail-grid">
+        <div class="line-items">
+            @foreach (var item in Model.Items)
+            {
+                <article class="line-item">
+                    <img src="@item.ProductImageUrl" alt="@item.ProductName" />
+                    <div>
+                        <h3>@item.ProductName</h3>
+                        <p class="muted">@item.Quantity x Tk @item.UnitPrice.ToString("N0")</p>
+                    </div>
+                    <strong>Tk @item.LineTotal.ToString("N0")</strong>
+                </article>
+            }
+        </div>
+        <aside class="summary-panel">
+            <h2>Delivery</h2>
+            <p><strong>@Model.CustomerName</strong></p>
+            <p class="muted">@Model.Phone</p>
+            <p>@Model.ShippingAddress</p>
+            <div class="total"><span>Total</span><strong>Tk @Model.TotalAmount.ToString("N0")</strong></div>
+        </aside>
+    </div>
+</section>

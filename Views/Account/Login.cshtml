@@ -1,0 +1,24 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<section class="auth-page">
+    <form asp-action="Login" method="post" class="auth-panel">
+        <input type="hidden" asp-for="ReturnUrl" />
+        <span class="eyebrow">Welcome back</span>
+        <h1>Login to ModernShop</h1>
+        <p class="muted">Admin demo: admin@modernshop.com / Admin@123</p>
+        <p class="muted">User demo: user@modernshop.com / User@123</p>
+        <div asp-validation-summary="ModelOnly" class="validation"></div>
+        <label>Email</label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+        <label>Password</label>
+        <input asp-for="Password" />
+        <span asp-validation-for="Password"></span>
+        <label class="check-row"><input asp-for="RememberMe" /> Remember me</label>
+        <button class="primary-button full" type="submit">Login</button>
+        <a class="text-link" asp-action="Register">Create a new account</a>
+    </form>
+</section>

@@ -1,0 +1,70 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_AdminLayout";
+}
+
+<section class="metric-grid">
+    <div class="metric"><span>Products</span><strong>@Model.ProductCount</strong></div>
+    <div class="metric"><span>Categories</span><strong>@Model.CategoryCount</strong></div>
+    <div class="metric"><span>Orders</span><strong>@Model.OrderCount</strong></div>
+    <div class="metric"><span>Revenue</span><strong>Tk @Model.Revenue.ToString("N0")</strong></div>
+</section>
+
+<section class="admin-grid">
+    <div class="admin-panel">
+        <div class="section-heading spread compact-heading">
+            <div>
+                <span class="eyebrow">Latest</span>
+                <h2>Recent orders</h2>
+            </div>
+            <a class="text-link" asp-controller="AdminOrders" asp-action="Index">View all</a>
+        </div>
+        <div class="table-shell flush">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Customer</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model.RecentOrders)
+                    {
+                        <tr>
+                            <td><a asp-controller="AdminOrders" asp-action="Details" asp-route-id="@order.Id">@order.OrderNumber</a></td>
+                            <td>@order.CustomerName</td>
+                            <td><span class="status">@order.Status</span></td>
+                            <td>Tk @order.TotalAmount.ToString("N0")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="admin-panel">
+        <div class="section-heading compact-heading">
+            <span class="eyebrow">Inventory</span>
+            <h2>Low stock products</h2>
+        </div>
+        @if (!Model.LowStockProducts.Any())
+        {
+            <p class="muted">No low stock products right now.</p>
+        }
+        else
+        {
+            <div class="stack-list">
+                @foreach (var product in Model.LowStockProducts)
+                {
+                    <div>
+                        <strong>@product.Name</strong>
+                        <span>@product.StockQuantity left</span>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>

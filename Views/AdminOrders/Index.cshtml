@@ -1,0 +1,52 @@
+@model IEnumerable<Order>
+@{
+    ViewData["Title"] = "Orders";
+    Layout = "_AdminLayout";
+    var selected = ViewBag.Status as string;
+}
+
+<section class="admin-panel">
+    <div class="section-heading spread compact-heading">
+        <div>
+            <span class="eyebrow">Orders</span>
+            <h2>Manage customer orders</h2>
+        </div>
+        <form method="get" class="status-filter">
+            <select name="status">
+                <option value="">All statuses</option>
+                @foreach (var status in new[] { "Pending", "Processing", "Shipped", "Delivered", "Cancelled" })
+                {
+                    <option value="@status" selected="@(selected == status)">@status</option>
+                }
+            </select>
+            <button class="ghost-button" type="submit">Apply</button>
+        </form>
+    </div>
+    <div class="table-shell flush">
+        <table>
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td>@order.OrderNumber</td>
+                        <td>@order.CustomerName</td>
+                        <td>@order.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</td>
+                        <td><span class="status">@order.Status</span></td>
+                        <td>Tk @order.TotalAmount.ToString("N0")</td>
+                        <td><a class="text-link" asp-action="Details" asp-route-id="@order.Id">Manage</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

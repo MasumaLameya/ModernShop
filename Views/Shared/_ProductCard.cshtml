@@ -1,0 +1,30 @@
+@model Product
+
+<article class="product-card">
+    <a asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id">
+        <img src="@Model.ImageUrl" alt="@Model.Name" />
+    </a>
+    <div class="product-card-body">
+        <span class="muted small">@Model.Category?.Name</span>
+        <h3><a asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a></h3>
+        <p>@Model.ShortDescription</p>
+        <div class="product-meta">
+            <strong>Tk @Model.ActivePrice.ToString("N0")</strong>
+            @if (Model.DiscountPrice.HasValue && Model.DiscountPrice.Value > 0)
+            {
+                <span>Tk @Model.Price.ToString("N0")</span>
+            }
+        </div>
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <form asp-controller="Cart" asp-action="Add" method="post">
+                <input type="hidden" name="productId" value="@Model.Id" />
+                <button class="secondary-button full" type="submit">Add to cart</button>
+            </form>
+        }
+        else
+        {
+            <a class="secondary-button full" asp-controller="Account" asp-action="Login">Login to buy</a>
+        }
+    </div>
+</article>

@@ -1,0 +1,48 @@
+@model Order
+@{
+    ViewData["Title"] = "Order Details";
+    Layout = "_AdminLayout";
+}
+
+<section class="admin-grid">
+    <div class="admin-panel">
+        <div class="section-heading compact-heading">
+            <span class="eyebrow">@Model.OrderNumber</span>
+            <h2>Purchased items</h2>
+        </div>
+        <div class="line-items">
+            @foreach (var item in Model.Items)
+            {
+                <article class="line-item">
+                    <img src="@item.ProductImageUrl" alt="@item.ProductName" />
+                    <div>
+                        <h3>@item.ProductName</h3>
+                        <p class="muted">@item.Quantity x Tk @item.UnitPrice.ToString("N0")</p>
+                    </div>
+                    <strong>Tk @item.LineTotal.ToString("N0")</strong>
+                </article>
+            }
+        </div>
+    </div>
+
+    <aside class="admin-panel">
+        <h2>Customer</h2>
+        <p><strong>@Model.CustomerName</strong></p>
+        <p class="muted">@Model.Phone</p>
+        <p>@Model.ShippingAddress</p>
+        <p>Payment: <strong>@Model.PaymentMethod</strong></p>
+        <div class="total"><span>Total</span><strong>Tk @Model.TotalAmount.ToString("N0")</strong></div>
+
+        <form asp-action="UpdateStatus" method="post" class="admin-form compact-form">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <label>Order status</label>
+            <select name="status">
+                @foreach (var status in new[] { "Pending", "Processing", "Shipped", "Delivered", "Cancelled" })
+                {
+                    <option value="@status" selected="@(Model.Status == status)">@status</option>
+                }
+            </select>
+            <button class="primary-button full" type="submit">Update status</button>
+        </form>
+    </aside>
+</section>

@@ -1,0 +1,47 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<section class="auth-page">
+    <form asp-action="Register" method="post" class="auth-panel wide">
+        <span class="eyebrow">Create account</span>
+        <h1>Start shopping faster</h1>
+        <div asp-validation-summary="ModelOnly" class="validation"></div>
+        <div class="two-col">
+            <div>
+                <label>First name</label>
+                <input asp-for="FirstName" />
+                <span asp-validation-for="FirstName"></span>
+            </div>
+            <div>
+                <label>Last name</label>
+                <input asp-for="LastName" />
+                <span asp-validation-for="LastName"></span>
+            </div>
+        </div>
+        <label>Email</label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+        <label>Phone</label>
+        <input asp-for="PhoneNumber" />
+        <span asp-validation-for="PhoneNumber"></span>
+        <label>Address</label>
+        <textarea asp-for="Address" rows="3"></textarea>
+        <span asp-validation-for="Address"></span>
+        <div class="two-col">
+            <div>
+                <label>Password</label>
+                <input asp-for="Password" />
+                <span asp-validation-for="Password"></span>
+            </div>
+            <div>
+                <label>Confirm password</label>
+                <input asp-for="ConfirmPassword" />
+                <span asp-validation-for="ConfirmPassword"></span>
+            </div>
+        </div>
+        <button class="primary-button full" type="submit">Register</button>
+        <a class="text-link" asp-action="Login">Already have an account?</a>
+    </form>
+</section>

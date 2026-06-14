@@ -1,0 +1,57 @@
+@model CartViewModel
+@{
+    ViewData["Title"] = "Cart";
+}
+
+<section class="page-section">
+    <div class="section-heading spread">
+        <div>
+            <span class="eyebrow">Cart</span>
+            <h1>Your selected products</h1>
+        </div>
+        <a class="text-link" asp-controller="Products" asp-action="Index">Continue shopping</a>
+    </div>
+
+    @if (!Model.Items.Any())
+    {
+        <div class="empty-state">
+            <h2>Your cart is empty</h2>
+            <p class="muted">Add products from the shop to begin checkout.</p>
+            <a class="primary-button" asp-controller="Products" asp-action="Index">Shop products</a>
+        </div>
+    }
+    else
+    {
+        <div class="cart-layout">
+            <div class="line-items">
+                @foreach (var item in Model.Items)
+                {
+                    <article class="line-item">
+                        <img src="@item.Product?.ImageUrl" alt="@item.Product?.Name" />
+                        <div>
+                            <h3>@item.Product?.Name</h3>
+                            <p class="muted">Tk @((item.Product?.ActivePrice ?? 0).ToString("N0")) each</p>
+                        </div>
+                        <form asp-action="Update" method="post" class="quantity-form">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <input type="number" name="quantity" value="@item.Quantity" min="0" max="99" />
+                            <button class="ghost-button" type="submit">Update</button>
+                        </form>
+                        <strong>Tk @(((item.Product?.ActivePrice ?? 0) * item.Quantity).ToString("N0"))</strong>
+                        <form asp-action="Remove" method="post">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button class="link-button danger" type="submit">Remove</button>
+                        </form>
+                    </article>
+                }
+            </div>
+            <aside class="summary-panel">
+                <h2>Order summary</h2>
+                <div><span>Subtotal</span><strong>Tk @Model.Subtotal.ToString("N0")</strong></div>
+                <div><span>Shipping</span><strong>Tk @Model.Shipping.ToString("N0")</strong></div>
+                <div class="total"><span>Total</span><strong>Tk @Model.Total.ToString("N0")</strong></div>
+                <a class="primary-button full" asp-controller="Checkout" asp-action="Index">Checkout</a>
+            </aside>
+        </div>
+    }
+</section>

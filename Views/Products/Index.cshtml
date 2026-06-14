@@ -1,0 +1,47 @@
+@model ProductListViewModel
+@{
+    ViewData["Title"] = "Shop";
+}
+
+<section class="page-section shop-head">
+    <div>
+        <span class="eyebrow">Shop</span>
+        <h1>Products for focused everyday living.</h1>
+    </div>
+    <form class="filter-bar" method="get">
+        <input name="search" value="@Model.Search" placeholder="Search products" />
+        <select name="categoryId">
+            <option value="">All categories</option>
+            @foreach (var category in Model.Categories)
+            {
+                <option value="@category.Id" selected="@(Model.CategoryId == category.Id)">@category.Name</option>
+            }
+        </select>
+        <select name="sort">
+            <option value="newest" selected="@(Model.Sort == "newest")">Newest</option>
+            <option value="price_low" selected="@(Model.Sort == "price_low")">Price low to high</option>
+            <option value="price_high" selected="@(Model.Sort == "price_high")">Price high to low</option>
+            <option value="name" selected="@(Model.Sort == "name")">Name</option>
+        </select>
+        <button class="primary-button compact" type="submit">Filter</button>
+    </form>
+</section>
+
+<section class="page-section">
+    @if (!Model.Products.Any())
+    {
+        <div class="empty-state">
+            <h2>No products found</h2>
+            <p class="muted">Try a different search or category.</p>
+        </div>
+    }
+    else
+    {
+        <div class="product-grid">
+            @foreach (var product in Model.Products)
+            {
+                <partial name="_ProductCard" model="product" />
+            }
+        </div>
+    }
+</section>

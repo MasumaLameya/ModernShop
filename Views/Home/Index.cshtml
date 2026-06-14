@@ -1,0 +1,57 @@
+@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "Home";
+    var categories = ViewBag.Categories as IEnumerable<Category> ?? new List<Category>();
+}
+
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow">Curated everyday goods</span>
+        <h1>Modern essentials, delivered cleanly.</h1>
+        <p>Shop a focused collection of tech, home, travel, and lifestyle products with a polished checkout experience.</p>
+        <div class="hero-actions">
+            <a class="primary-button" asp-controller="Products" asp-action="Index">Shop collection</a>
+            <a class="ghost-button light" asp-controller="Account" asp-action="Register">Create account</a>
+        </div>
+    </div>
+</section>
+
+<section class="page-section">
+    <div class="section-heading">
+        <span class="eyebrow">Categories</span>
+        <h2>Start with what you need</h2>
+    </div>
+    <div class="category-strip">
+        @foreach (var category in categories)
+        {
+            <a class="category-tile" asp-controller="Products" asp-action="Index" asp-route-categoryId="@category.Id">
+                <strong>@category.Name</strong>
+                <span>@category.Description</span>
+            </a>
+        }
+    </div>
+</section>
+
+<section class="page-section">
+    <div class="section-heading spread">
+        <div>
+            <span class="eyebrow">Featured</span>
+            <h2>Best picks this week</h2>
+        </div>
+        <a class="text-link" asp-controller="Products" asp-action="Index">View all products</a>
+    </div>
+    <div class="product-grid">
+        @foreach (var product in Model)
+        {
+            <partial name="_ProductCard" model="product" />
+        }
+    </div>
+</section>
+
+<section class="final-cta">
+    <div>
+        <span class="eyebrow">Ready checkout</span>
+        <h2>Everything from cart to order history is wired.</h2>
+    </div>
+    <a class="primary-button dark" asp-controller="Products" asp-action="Index">Browse shop</a>
+</section>

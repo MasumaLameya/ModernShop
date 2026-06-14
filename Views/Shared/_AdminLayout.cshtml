@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - ModernShop Admin</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+    <aside class="admin-sidebar">
+        <a class="admin-brand" asp-controller="Admin" asp-action="Index">ModernShop Admin</a>
+        <nav>
+            <a asp-controller="Admin" asp-action="Index">Dashboard</a>
+            <a asp-controller="AdminProducts" asp-action="Index">Products</a>
+            <a asp-controller="AdminCategories" asp-action="Index">Categories</a>
+            <a asp-controller="AdminOrders" asp-action="Index">Orders</a>
+            <a asp-controller="AdminUsers" asp-action="Index">Customers</a>
+            <a asp-controller="Home" asp-action="Index">View Store</a>
+        </nav>
+    </aside>
+
+    <section class="admin-shell">
+        <header class="admin-topbar">
+            <div>
+                <span class="eyebrow">Control room</span>
+                <h1>@ViewData["Title"]</h1>
+            </div>
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button class="ghost-button" type="submit">Logout</button>
+            </form>
+        </header>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="toast success inside">@TempData["Success"]</div>
+        }
+
+        @RenderBody()
+    </section>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
